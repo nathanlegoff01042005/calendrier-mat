@@ -219,6 +219,7 @@ h1 span{color:var(--or)}
 .raisons{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:r}
 .raisons li{counter-increment:r;font-family:var(--f-main);font-size:23px;line-height:1.25;display:flex;gap:10px;animation:apparait .5s ease}
 .raisons li::before{content:counter(r);font-family:var(--f-titre);font-weight:600;font-size:18px;color:#a0485c;min-width:24px;padding-top:4px}
+#raison-suivante:disabled{background:none;color:#7a2a3c;font-family:var(--f-main);font-weight:700;font-size:25px;padding:4px 0 0;cursor:default}
 @keyframes apparait{from{opacity:0;transform:translateY(6px)}}
 
 /* Bon pour */
@@ -372,8 +373,8 @@ const JOURS = [
   { date:"2026-12-10", titre:"Une lettre voyage vers toi", type:"lettre", texte:"J'ai écrit quelque chose à la main, rien que pour toi.\nGuette ta boîte aux lettres cette semaine 💌" },
   { date:"2026-12-11", titre:"Ils ont un mot pour toi", type:"message", texte:"Quelques personnes avaient un petit message pour toi… Monte le son 🎬", video:"videos/j16-proches.mp4", brouillon:true },
   { date:"2026-12-12", titre:"Ouvre ta porte aujourd'hui", type:"fleurs", texte:"Un bouquet est en chemin, princesse 💐" },
-  { date:"2026-12-13", titre:"Pourquoi toi", type:"raisons", texte:"Clique pour découvrir chaque raison.", brouillon:true,
-    raisons:["(Raison n°1)","(Raison n°2)","(Raison n°3)"] },
+  { date:"2026-12-13", titre:"Voici les 10 raisons pour lesquelles je t'aime", type:"raisons", texte:"(Oui, j'aurais pu en faire plus, mais je n'ai pas envie que tu prennes trop la grosse tête.)",
+    raisons:["Parce que tu es attentionnée à ta façon, parfois sans même t'en rendre compte, et que tu prends soin de moi.", "Parce que le soir, avant de dormir, tu as toujours ce petit air innocent et timide… surtout avec ton petit carré de chocolat dans les mains.", "Parce que ton sourire me fait craquer, et que tu es la personne la plus drôle que je connaisse.", "Parce que malgré la distance, on est toujours aussi proches, qu'on soit loin ou juste à côté.", "Parce que tu me complètes extrêmement bien. Je suis conscient d'avoir plein de défauts, et c'est justement là-dessus que tu me permets de devenir meilleur.", "Parce que tu me dis toujours que je te motive dans tes études, mais sans t'en rendre compte, tu me motives tout autant à réaliser plein de choses, tellement tu es dynamique.", "Parce que ta persévérance m'inspire.", "Parce que tu as une vraie force de caractère (peut-être un peu trop parfois, haha).", "Parce qu'avec toi, une simple bière au bar ou un coucher de soleil en Crète devient un souvenir pour la vie.", "Parce que tu aimes mes proches, et que tu es aussi très attentionnée avec eux, que ce soit mes copains ou ma famille."] },
   { date:"2026-12-14", titre:"Best moments together, épisode 3", type:"message", texte:"", photos:[], brouillon:true },
   { date:"2026-12-15", titre:"Bon n°3", type:"bon", quoi:"(à définir)", valable:"Valable n'importe où, sans date d'expiration", brouillon:true },
   { date:"2026-12-16", titre:"Un poème pour toi", type:"message", texte:"", video:"", brouillon:true },
