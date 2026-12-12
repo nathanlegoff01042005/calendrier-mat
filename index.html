@@ -393,7 +393,8 @@ const JOURS = [
   { date:"2026-12-16", titre:"Un poème pour toi", type:"message", texte:"", video:"", brouillon:true },
   { date:"2026-12-17", titre:"Ce qui t'attend à Paris", type:"message", texte:"", brouillon:true },
   { date:"2026-12-18", titre:"Après-demain, c'est moi en vrai", type:"final", texte:"Plus que deux dodos. Bientôt plus de photos, plus d'écran : après-demain, je te serre dans mes bras, petit pouce." },
-  { date:"2026-12-19", titre:"Un petit indice…", type:"message", texte:"", brouillon:true }
+  { date:"2026-12-19", titre:"Aujourd'hui, deux surprises", type:"message", confettis:true,
+    texte:"Surprise n°1 : tu me revois !\nSurprise n°2 : je t'offre quelques premiers cadeaux…\nAvant le gros cadeau du 23 au soir 🎁" }
 ];
 
 /* ============================================================ */
@@ -513,7 +514,7 @@ function ouvrir(jour, i, bouton){
   if(jour.type==="puzzle") puzzle(jour);
   if(jour.type==="raisons") raisons(jour);
   if(jour.type==="final") rebours();
-  if(jour.type==="final" || jour.type==="fleurs") confettis();
+  if(jour.type==="final" || jour.type==="fleurs" || jour.confettis) confettis();
 }
 function fermer(){
   const v = document.getElementById("voile");
