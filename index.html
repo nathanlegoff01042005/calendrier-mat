@@ -389,16 +389,18 @@ const JOURS = [
       {src:"photos/j19-7.jpg", legende:"Les vacances avec ton père. Je suis sûr qu'il était content de voir son gendre préféré. Qu'est-ce qu'il est drôle, ce Ben !"},
       {src:"photos/j19-8.jpg", legende:"Et bien évidemment, parce qu'on fait énormément d'apéros. Et que serait la vie sans apéro… et sans Mathilde ? Bien plus triste."}
     ] },
-  { date:"2026-12-15", titre:"Bon n°3", type:"bon", quoi:"(à définir)", valable:"Valable n'importe où, sans date d'expiration", brouillon:true },
+  { date:"2026-12-15", titre:"Bon n°3", type:"bon", quoi:"Un petit-déjeuner au lit", valable:"Valable n'importe où, sans date d'expiration",
+    texte:"Viennoiseries, jus d'orange pressé, café ou chocolat chaud… servi au lit, par moi. Tu n'as rien à faire, à part te réveiller ☕🥐" },
   { date:"2026-12-16", titre:"Un poème pour toi", type:"message", texte:"", video:"", brouillon:true },
   { date:"2026-12-17", titre:"Ce qui t'attend à Paris", type:"message", texte:"", brouillon:true },
   { date:"2026-12-18", titre:"Après-demain, c'est moi en vrai", type:"final", texte:"Plus que deux dodos. Bientôt plus de photos, plus d'écran : après-demain, je te serre dans mes bras, petit pouce." },
   { date:"2026-12-19", titre:"Aujourd'hui, deux surprises", type:"message", confettis:true,
-    texte:"Surprise n°1 : tu me revois !\nSurprise n°2 : je t'offre quelques premiers cadeaux…\nAvant le gros cadeau du 23 au soir 🎁" }
+    texte:"Surprise n°1 : demain à 7 h, tu me revois !\nSurprise n°2 : je t'offrirai quelques premiers cadeaux…\nAvant le gros cadeau du 23 au soir 🎁" }
 ];
 
 /* ============================================================ */
-const PARIS = new Date("2026-12-20T00:00:00");
+const PARIS = new Date("2026-12-20T07:00:00");
+const JOUR_PARIS = new Date(2026,11,20);
 const APERCU = location.hash === "#apercu-noel";
 const JOURS_FR = ["dim","lun","mar","mer","jeu","ven","sam"];
 const MOIS_FR = ["janv","févr","mars","avr","mai","juin","juil","août","sept","oct","nov","déc"];
@@ -412,10 +414,10 @@ const echap = s => String(s??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",
 document.getElementById("apercu").hidden = !APERCU;
 
 function enTete(){
-  const j = Math.ceil((PARIS - enDate(aujourdHui())) / 864e5);
+  const j = Math.round((JOUR_PARIS - enDate(aujourdHui())) / 864e5);
   const el = document.getElementById("compte");
   el.textContent = j > 1 ? `Plus que ${j} dodos avant Paris` : j === 1 ? "Demain, Paris ♥" : "On est ensemble ♥";
-  const total = (PARIS - enDate("2026-11-26")) / 864e5;
+  const total = (JOUR_PARIS - enDate("2026-11-26")) / 864e5;
   const pct = Math.min(100, Math.max(0, (total - Math.max(j,0)) / total * 100));
   document.getElementById("barre").style.width = pct + "%";
 }
