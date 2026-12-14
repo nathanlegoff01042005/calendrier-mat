@@ -149,6 +149,13 @@ h1 span{color:var(--or)}
 .lien{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;background:var(--encre);color:var(--papier);text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:700}
 .lien:focus-visible{outline:2px solid var(--encre);outline-offset:3px}
 
+/* Poème */
+.poeme{display:flex;flex-direction:column;gap:18px;padding:6px 2px 4px}
+.poeme p{margin:0;font-family:var(--f-main);font-size:21px;line-height:1.25;color:var(--encre)}
+.poeme .vers{display:block;padding-left:1.1em;text-indent:-1.1em;margin-bottom:3px}
+.poeme .poeme-titre{font-family:var(--f-titre);font-style:italic;font-weight:600;font-size:26px;color:#a0485c;text-align:center}
+.poeme .poeme-sig{text-align:right;color:#7a2a3c;font-weight:700}
+
 /* Playlist */
 .chansons{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:ch}
 .chansons li{counter-increment:ch;background:#fff;border-radius:12px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 3px 12px rgba(58,26,34,.08)}
@@ -391,7 +398,8 @@ const JOURS = [
     ] },
   { date:"2026-12-15", titre:"Bon n°3", type:"bon", quoi:"Un petit-déjeuner au lit", valable:"Valable n'importe où, sans date d'expiration",
     texte:"Viennoiseries, jus d'orange pressé, café… servi au lit, par moi. Tu n'as rien à faire, à part te réveiller ☕🥐" },
-  { date:"2026-12-16", titre:"Un poème pour toi", type:"message", texte:"", brouillon:true },
+  { date:"2026-12-16", titre:"Un poème pour toi", type:"message",
+    poeme:{titre:"Déjà plus de 2 ans", strophes:[["Tu es rentrée dans ma vie comme un éclat", "La seule chose qui me manquait, c'était toi", "Tu occupes une place si importante dans mon cœur", "Que si tu pars, je pense que j'en meurs"], ["J'espère que notre histoire ne fait que commencer", "Que l'on se rappellera de nos moments encore des années", "Tes yeux, ton sourire et cette façon que tu as de me regarder", "Me font à chaque fois un peu plus chavirer"], ["Tous ces mots ne sont pas des paroles en l'air", "Je continuerai donc de te le prouver", "Nous sommes plus qu'un couple, nous sommes une paire", "Je continuerai donc de t'aimer"], ["Nos retrouvailles seront les plus belles", "Ce type de moment compte comme un parmi des millions", "Je compte faire de toi ma reine", "Comme Dadju, quand je pense à toi, j'ai des papillons"], ["Bref, ma belle, je t'aime à la folie", "Te contempler restera toujours mon hobby", "Entre nous brûle une grande passion", "Te regarder dans les yeux, je fonds"]], signature:"Je t'aime, ton Nath."} },
   { date:"2026-12-17", titre:"Ce qui t'attend à Paris", type:"message", texte:"", brouillon:true },
   { date:"2026-12-18", titre:"Après-demain, c'est moi en vrai", type:"final", texte:"Plus que deux dodos. Bientôt plus de photos, plus d'écran : après-demain, je te serre dans mes bras, petit pouce." },
   { date:"2026-12-19", titre:"Aujourd'hui, deux surprises", type:"message", confettis:true,
@@ -483,6 +491,9 @@ function ouvrir(jour, i, bouton){
   }
   if(jour.etapes?.length){
     h += `<ol class="etapes">` + jour.etapes.map(e=>`<li><div class="etape-tete"><b>${echap(e.app)}</b><span>${echap(e.date)}</span></div><p>${echap(e.texte)}</p><img src="${echap(e.src)}" alt="Capture ${echap(e.app)}" loading="lazy"></li>`).join("") + `</ol>`;
+  }
+  if(jour.poeme){
+    h += `<div class="poeme"><p class="poeme-titre">${echap(jour.poeme.titre)}</p>` + jour.poeme.strophes.map(v=>`<p>${v.map(x=>`<span class="vers">${echap(x)}</span>`).join("")}</p>`).join("") + `<p class="poeme-sig">${echap(jour.poeme.signature)}</p></div>`;
   }
   if(jour.chansons?.length){
     h += `<ol class="chansons">` + jour.chansons.map(c=>`<li><div class="ch-tete"><div><b>${echap(c.titre)}</b><span>${echap(c.artiste)}</span></div><a class="ecouter" href="https://www.deezer.com/search/${encodeURIComponent(c.titre+" "+c.artiste.split(",")[0])}" target="_blank" rel="noopener">▶ Écouter</a></div><p>${echap(c.mot)}</p>${c.video?`<video controls playsinline preload="metadata" src="${echap(c.video)}"></video>`:""}</li>`).join("") + `</ol>`;
