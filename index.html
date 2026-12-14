@@ -400,7 +400,8 @@ const JOURS = [
     poeme:{titre:"Déjà plus de 2 ans", strophes:[["Tu es rentrée dans ma vie comme un éclat", "La seule chose qui me manquait, c'était toi", "Tu occupes une place si importante dans mon cœur", "Que si tu pars, je pense que j'en meurs"], ["J'espère que notre histoire ne fait que commencer", "Que l'on se rappellera de nos moments encore des années", "Tes yeux, ton sourire et cette façon que tu as de me regarder", "Me font à chaque fois un peu plus chavirer"], ["Tous ces mots ne sont pas des paroles en l'air", "Je continuerai donc de te le prouver", "Nous sommes plus qu'un couple, nous sommes une paire", "Je continuerai donc de t'aimer"], ["Nos retrouvailles seront les plus belles", "Ce type de moment compte comme un parmi des millions", "Je compte faire de toi ma reine", "Comme Dadju, quand je pense à toi, j'ai des papillons"], ["Bref, ma belle, je t'aime à la folie", "Te contempler restera toujours mon hobby", "Entre nous brûle une grande passion", "Te regarder dans les yeux, je fonds"]], signature:"Je t'aime, ton Nath."} },
   { date:"2026-12-16", titre:"Bon n°3", type:"bon", quoi:"Un petit-déjeuner au lit", valable:"Valable n'importe où, sans date d'expiration",
     texte:"Viennoiseries, jus d'orange pressé, café… servi au lit, par moi. Tu n'as rien à faire, à part te réveiller ☕🥐" },
-  { date:"2026-12-17", titre:"Ce qui t'attend à Paris", type:"message", texte:"", brouillon:true },
+  { date:"2026-12-17", titre:"Ce qui t'attend à Paris", type:"message", texte:"Le programme de notre première journée ensemble…",
+    etapes:[{"app": "Très tôt le matin", "texte": "J'arrive très tôt… et on commence par un bon petit-déjeuner, tous les deux ☕🥐"}, {"app": "Dans la journée", "texte": "On ira faire un marché de Noël, se promener, et faire quelques magasins."}, {"app": "Le soir", "texte": "Un bon repas, avec sûrement un peu de vin. Ça me manque énormément, de boire ce petit coup de vin avec toi 🍷"}, {"app": "La nuit", "texte": "Et enfin, un excellent dodo tous les deux. Même si on dort rarement collés… ce soir-là, ce sera le cas ♥"}] },
   { date:"2026-12-18", titre:"Après-demain, c'est moi en vrai", type:"final", texte:"Plus que deux dodos. Bientôt plus de photos, plus d'écran : après-demain, je te serre dans mes bras, petit pouce." },
   { date:"2026-12-19", titre:"Aujourd'hui, deux surprises", type:"message", confettis:true,
     texte:"Surprise n°1 : demain à 7 h, tu me revois !\nSurprise n°2 : je t'offrirai quelques premiers cadeaux…\nAvant le gros cadeau du 23 au soir 🎁" }
@@ -490,7 +491,7 @@ function ouvrir(jour, i, bouton){
     h += `<p class="texte">${echap(jour.texte)}</p>`;
   }
   if(jour.etapes?.length){
-    h += `<ol class="etapes">` + jour.etapes.map(e=>`<li><div class="etape-tete"><b>${echap(e.app)}</b><span>${echap(e.date)}</span></div><p>${echap(e.texte)}</p><img src="${echap(e.src)}" alt="Capture ${echap(e.app)}" loading="lazy"></li>`).join("") + `</ol>`;
+    h += `<ol class="etapes">` + jour.etapes.map(e=>`<li><div class="etape-tete"><b>${echap(e.app)}</b>${e.date?`<span>${echap(e.date)}</span>`:""}</div><p>${echap(e.texte)}</p>${e.src?`<img src="${echap(e.src)}" alt="Capture ${echap(e.app)}" loading="lazy">`:""}</li>`).join("") + `</ol>`;
   }
   if(jour.poeme){
     h += `<div class="poeme"><p class="poeme-titre">${echap(jour.poeme.titre)}</p>` + jour.poeme.strophes.map(v=>`<p>${v.map(x=>`<span class="vers">${echap(x)}</span>`).join("")}</p>`).join("") + `<p class="poeme-sig">${echap(jour.poeme.signature)}</p></div>`;
